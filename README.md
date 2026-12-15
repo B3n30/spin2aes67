@@ -31,3 +31,11 @@ Der PTP-Socket liegt im Container unter /run/aes67/clock. Ein zweiter PTP-Dienst
 
 Abgeleitet von https://github.com/salanki/spin2dante (Stand des Abrufs 15.12.2026).
 Sendspin-Bridge, Gain, Zustand und Metriken stammen aus dem dortigen Rust-Projekt. Der Dante-Geräteserver wurde durch einen eigenen Ringpuffer und statischen RTP-Sender in src/aes.rs und src/packet.c ersetzt. Lizenztexte und ursprünglicher Lizenzhinweis liegen bei. Kein Anspruch auf AES67- oder ST-2110-Konformität. Der Pakettest prüft weder Scheduling noch PTP noch die Riedel-Hardware.
+
+### 0.1.1
+
+Der RTP-Sendethread fordert unter Linux SCHED_RR mit Priorität 20 an.
+Bei kurzer Verspätung holt er bis zu fünf Pakete mit ihren ursprünglichen
+Zeitstempeln nach. Bei größeren Verzögerungen springt er auf die aktuelle
+PTP-Zeit und protokolliert die Lücke. Die Empfangspufferung muss die
+tatsächliche Verzögerung abdecken.

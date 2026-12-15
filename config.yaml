@@ -1,10 +1,15 @@
 name: spin2aes67
 slug: spin2aes67
 description: Experimental Sendspin to static AES67 stereo multicast
-version: "0.1.0"
+version: "0.1.1"
 stage: experimental
 arch: [aarch64, amd64]
 host_network: true
+realtime: true
+ulimits:
+  rtprio:
+    soft: 20
+    hard: 20
 startup: application
 boot: manual
 init: false

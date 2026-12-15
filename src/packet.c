@@ -13,3 +13,13 @@ void packet(uint8_t out[300], const int32_t pcm[96], uint64_t ms,
         out[12+i*3]=x>>24; out[13+i*3]=x>>16; out[14+i*3]=x>>8;
     }
 }
+
+#ifdef __linux__
+#include <sched.h>
+int request_tx_priority(void) {
+    const struct sched_param p = { .sched_priority = 20 };
+    return sched_setscheduler(0, SCHED_RR, &p);
+}
+#else
+int request_tx_priority(void) { return -1; }
+#endif

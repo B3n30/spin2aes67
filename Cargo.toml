@@ -1,6 +1,6 @@
 [package]
 name = "spin2aes67"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Static Sendspin to AES67 prototype"
 license = "GPL-3.0-or-later OR AGPL-3.0-or-later"
