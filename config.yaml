@@ -1,0 +1,24 @@
+name: spin2aes67
+slug: spin2aes67
+description: Experimental Sendspin to static AES67 stereo multicast
+version: "0.1.0"
+stage: experimental
+arch: [aarch64, amd64]
+host_network: true
+startup: application
+boot: manual
+init: false
+options:
+  interface: end0
+  multicast_ip: 239.69.1.1
+  port: 5004
+  payload_type: 96
+  url: ws://127.0.0.1:8927/sendspin
+  name: Artist AES67
+schema:
+  interface: str
+  multicast_ip: str
+  port: int(1024,65535)
+  payload_type: int(96,127)
+  url: str
+  name: str

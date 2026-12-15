@@ -1,0 +1,16 @@
+loglevel = "info"
+domain = 0
+sdo-id = 0
+slave-only = true
+priority1 = 255
+priority2 = 255
+virtual-system-clock = true
+virtual-system-clock-base = "monotonic_raw"
+usrvclock-export = true
+usrvclock-path = "/run/aes67/clock"
+
+[[port]]
+interface = "end0"
+network-mode = "ipv4"
+hardware-clock = "none"
+protocol-version = "PTPv2"
